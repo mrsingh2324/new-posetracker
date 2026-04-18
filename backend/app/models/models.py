@@ -13,6 +13,7 @@ import secrets
 import bcrypt
 from beanie import Document, Indexed
 from pydantic import BaseModel, Field, EmailStr
+from pymongo import IndexModel, TEXT
 
 
 # ─── Enums ────────────────────────────────────────────────────────────────────
@@ -281,6 +282,9 @@ class FoodItem(Document):
 
     class Settings:
         name = "food_items"
+        indexes = [
+            IndexModel([("name", TEXT), ("name_hindi", TEXT), ("tags", TEXT)], name="food_text_search_idx")
+        ]
 
 
 class MealLog(Document):

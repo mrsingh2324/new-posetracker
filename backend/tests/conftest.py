@@ -21,7 +21,7 @@ os.environ.setdefault("NODE_ENV",   "test")
 # Note: event_loop fixture is handled by pytest-asyncio >= 0.23 based on mark/config.
 
 
-@pytest_asyncio.fixture(scope="session", autouse=True)
+@pytest_asyncio.fixture(autouse=True)
 async def init_db():
     """Initialise Beanie with a test database, drop it after tests."""
     from app.models.models import (
@@ -44,7 +44,7 @@ async def init_db():
 
 
 @pytest_asyncio.fixture(autouse=True)
-async def clean_collections():
+async def clean_collections(init_db):
     """Wipe all collections between tests for isolation."""
     from app.models.models import (
         User, WorkoutSession, ExercisePlan,
