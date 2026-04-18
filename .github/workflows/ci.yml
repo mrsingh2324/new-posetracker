@@ -35,16 +35,16 @@ jobs:
        - name: Install dependencies
          run: pip install -r requirements.txt pytest pytest-asyncio
 
-       - name: Wait for MongoDB
-         run: |
-           for i in {1..30}; do
-             if pgrep -x mongod > /dev/null; then
-               echo "MongoDB is running"
-               break
-             fi
-             echo "Waiting for MongoDB..."
-             sleep 2
-           done
+      - name: Wait for MongoDB
+        run: |
+          for i in {1..30}; do
+            if python3 -c "import pymongo; pymongo.MongoClient('mongodb://localhost:27017').admin.command('ping')" 2>/dev/null; then
+              echo "MongoDB is ready"
+              break
+            fi
+            echo "Waiting for MongoDB... ($i)"
+            sleep 2
+          done
 
        - name: Run tests
          env:
