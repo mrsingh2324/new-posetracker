@@ -21,8 +21,8 @@ env/
 google-credentials.json
 
 # Logs
-logs/
-*.log
+logs/*.log
+!logs/.gitkeep
 
 # pytest
 .pytest_cache/
